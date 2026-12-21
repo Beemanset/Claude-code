@@ -17,16 +17,24 @@ def ends_free(t):
             if o.Type() == pcbnew.PCB_VIA_T:
                 hit |= (o.GetPosition() - pt).EuclideanNorm() < pcbnew.FromMM(0.31)
             else:
-                hit |= o.GetStart() == pt or o.GetEnd() == pt
+                hit |= o.GetLayer() == t.GetLayer() and (o.GetStart() == pt or o.GetEnd() == pt)
         for p in b.GetPads():
             if p.GetNetCode() == t.GetNetCode() and p.HitTest(pt): hit = True
         free += not hit
     return free
+# remove duplicate segments (same ends, same layer) the router sometimes leaves
+seen = set()
+for t in list(b.GetTracks()):
+    if t.Type() != pcbnew.PCB_TRACE_T: continue
+    a, c = (t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)
+    k = (t.GetLayer(), t.GetNetCode(), min(a, c), max(a, c))
+    if k in seen: b.Remove(t)
+    else: seen.add(k)
 changed = True
 while changed:
     changed = False
     for t in list(b.GetTracks()):
-        if t.Type() == pcbnew.PCB_TRACE_T and t.GetLength() < pcbnew.FromMM(1.0) and ends_free(t):
+        if t.Type() == pcbnew.PCB_TRACE_T and t.GetLength() < pcbnew.FromMM(5.0) and ends_free(t):
             b.Remove(t); changed = True
 gnd = b.FindNet("GND")
 for z in list(b.Zones()):

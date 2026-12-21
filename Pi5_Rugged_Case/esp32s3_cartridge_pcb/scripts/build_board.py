@@ -30,7 +30,7 @@ def place(lib, name, ref, val, x, y, rot=0, pads=None):
 
 # ---------- outline ----------
 W, BACK, FRONT = 51.2, -36.2, 20.3
-TAB_W, TAB_FRONT, CH = 38.9, 30.9, 0.6
+TAB_W, TAB_FRONT, CH = 40.6, 30.9, 0.6
 def seg(a, c):
     s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.Edge_Cuts)
     s.SetStart(V(*a)); s.SetEnd(V(*c)); s.SetWidth(MM(0.1)); b.Add(s)

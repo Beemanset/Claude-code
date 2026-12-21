@@ -4,10 +4,10 @@ This is the board for the general-purpose ESP32-S3 cartridge. It fits the 60 mm 
 
 | | |
 |---|---|
-| Board | 2 layers, 1.6 mm FR4, 51.2 × 56.5 mm, plus a 38.9 × 10.6 mm finger tab |
+| Board | 2 layers, 1.6 mm FR4, 51.2 × 56.5 mm, plus a 40.6 × 10.6 mm finger tab (for a socket with a 41.0 mm card slot) |
 | Finish | ENIG, **gold fingers with a 45° bevel** on the tab edge |
 | Status | Fully routed. KiCad DRC: 0 unconnected pads, 0 errors (warnings are only the module's silkscreen at the board edge) |
-| Not done yet | Not built or tested. The socket and tab sizes are still stand-ins until a real socket is chosen. |
+| Not done yet | Not built or tested. Sized for a 30-way socket with a 41.0 mm card slot, 8.8 mm deep (see `../deck_slot_pcb`). |
 
 ![top](preview_top.png) ![bottom (mirrored)](preview_bottom.png)
 
@@ -82,6 +82,6 @@ pinctrl set 17 op dl; sleep 0.1; pinctrl set 17 ip
 Release the lines by setting them back to inputs (`ip`) rather than driving them high, so the cartridge's pull-ups take over.
 
 ## Before ordering
-1. Check the tab against the real socket's datasheet: contact pitch 2.54 mm, board thickness 1.6 mm, finger length and key position. Edit `TAB_W`, `PAD_L` and the outline in `build_board.py`, then run the scripts again.
+1. The tab is 40.6 mm wide for a socket with a 41.0 mm card slot, so the fingers centre on the contacts. For a different socket, edit `TAB_W` and `PAD_L` in `build_board.py` and run the scripts again.
 2. Order: 2 layers, 1.6 mm, ENIG, **Gold fingers: yes, 45° bevel**. With the factory's assembly service, use `fab/bom.csv` and `fab/placement_top.csv`, and check each part's rotation in their preview.
 3. Make sure the 3D-printed lid matches: the header window, BOOT/RESET holes and LED window were updated to this layout.
