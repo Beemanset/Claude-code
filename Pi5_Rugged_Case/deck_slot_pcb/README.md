@@ -6,9 +6,9 @@ This board is the deck side of the cartridge slot. It screws onto the back of th
 
 | | |
 |---|---|
-| Board | 2 layers, 1.6 mm, 64 × 37.3 mm, any finish |
+| Board | 2 layers, 1.6 mm, 64 × 37.3 mm, any finish. Laid out for hand soldering: through-hole connectors, 0805/1206 hand-solder pads for the rest |
 | Socket | 30-way (2×15) card-edge, 2.54 mm pitch, 44.4 × 9.3 mm body, 41.0 mm card slot 8.8 mm deep, **pin rows 5.08 mm apart** (measure yours with calipers before ordering) |
-| Status | Fully routed. KiCad DRC: 0 unconnected pads, 0 errors (two warnings are GND header pads with one thermal spoke per side; they connect on both layers). Not built or tested. |
+| Status | Fully routed. KiCad DRC: 0 unconnected pads, 0 errors. Not built or tested. |
 
 ![back (components)](preview_back_components.png) ![front (socket side, mirrored)](preview_front_socket.png)
 
@@ -55,7 +55,7 @@ pinctrl get 22                # "lo" = cartridge in, "hi" = empty
 ## Files
 - `deck_slot.kicad_pcb`: the board, to open in KiCad 7 or later.
 - `fab/deck_slot_gerbers.zip`: the Gerbers and drill files to upload for ordering.
-- `fab/bom.csv`, `fab/placement_top.csv`: the parts list and placement file. The SMD parts are all on the connector side.
+- `fab/bom.csv`: the parts list. The few SMD parts (0805 and 1206, hand-solder pads) are all on the connector side.
 - `scripts/`: the scripts that generate the board.
   - `build_board.py` builds the unrouted board.
   - `dsn_power_class.py` sets 0.7 mm tracks for the 5V nets.

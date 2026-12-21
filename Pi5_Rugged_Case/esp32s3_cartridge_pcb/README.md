@@ -1,5 +1,7 @@
 # ESP32-S3 cartridge PCB (v0.1)
 
+> This version uses the bare ESP32-S3-WROOM-1 module and small SMD parts. It's best for factory assembly. For hand soldering, use `../supermini_cartridge_pcb`, the carrier for an ESP32-S3 Super Mini.
+
 This is the board for the general-purpose ESP32-S3 cartridge. It fits the 60 mm cartridge shell and plugs into the deck's 30-contact (2×15) card-edge slot.
 
 | | |

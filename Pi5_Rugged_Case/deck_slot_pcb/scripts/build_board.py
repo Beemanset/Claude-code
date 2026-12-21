@@ -67,13 +67,13 @@ place("Connector_JST", "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", "J3", "5V IN", 0
 centre(b.FindFootprintByReference("J3"), -20, 24.5)
 place("Connector_PinHeader_2.54mm", "PinHeader_1x04_P2.54mm_Vertical", "J4", "USB 1x4", 0, 0, 90, {"1":"USB_VBUS","2":"USB_DN","3":"USB_DP","4":"GND"})
 centre(b.FindFootprintByReference("J4"), 20, 24.5)
-place("Fuse", "Fuse_1206_3216Metric", "F1", "PTC 1.5A", -20, 6.5, 0, {"1":"+5V_IN","2":"+5V_SLOT"})
-place("Capacitor_SMD", "C_1206_3216Metric", "C1", "47uF", -14, 6.5, 0, {"1":"+5V_SLOT","2":"GND"})
-place("Capacitor_SMD", "C_0603_1608Metric", "C2", "100nF", -9.5, 6.5, 0, {"1":"+5V_SLOT","2":"GND"})
+place("Fuse", "Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder", "F1", "PTC 1.5A", -20, 6.5, 0, {"1":"+5V_IN","2":"+5V_SLOT"})
+place("Capacitor_SMD", "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder", "C1", "47uF", -14, 6.5, 0, {"1":"+5V_SLOT","2":"GND"})
+place("Capacitor_SMD", "C_0805_2012Metric_Pad1.18x1.45mm_HandSolder", "C2", "100nF", -9, 6.5, 0, {"1":"+5V_SLOT","2":"GND"})
 place("Jumper", "SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", "JP1", "5V from Pi", -20, 3.2, 0, {"1":"5V_PI","2":"+5V_IN"})
-place("Resistor_SMD", "R_0603_1608Metric", "R1", "10k", 0, 6.5, 0, {"1":"PI_3V3","2":"DETECT"})
-place("LED_SMD", "LED_0603_1608Metric", "D1", "LED", 10, 6.5, 0, {"1":"GND","2":"LED_A"})
-place("Resistor_SMD", "R_0603_1608Metric", "R2", "1k", 14, 6.5, 0, {"1":"LED_A","2":"+5V_SLOT"})
+place("Resistor_SMD", "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder", "R1", "10k", 0, 6.5, 0, {"1":"PI_3V3","2":"DETECT"})
+place("LED_SMD", "LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder", "D1", "LED", 9.5, 6.5, 0, {"1":"GND","2":"LED_A"})
+place("Resistor_SMD", "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder", "R2", "1k", 14, 6.5, 0, {"1":"LED_A","2":"+5V_SLOT"})
 
 # ---------- M2.5 screws into the slot body (where the back cap screws went) ----------
 for k, x in enumerate((28.6, -28.6)):
