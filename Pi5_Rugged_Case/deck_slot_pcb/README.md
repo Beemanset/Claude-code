@@ -1,4 +1,4 @@
-# Deck slot board (v0.1)
+# Deck slot board (v0.2)
 
 This board is the deck side of the cartridge slot. It screws onto the back of the printed slot in place of the old back cap:
 - **Front face:** the 30-way card-edge socket.
@@ -13,7 +13,7 @@ This board is the deck side of the cartridge slot. It screws onto the back of th
 ![back (components)](preview_back_components.png) ![front (socket side, mirrored)](preview_front_socket.png)
 
 ## Connectors (back face)
-- **J2, 2×20 IDC header:** a 40-way ribbon goes straight to the Pi's GPIO header, pin 1 to pin 1. Keep it under about 20 cm.
+- **J2, 2×20 IDC header:** a 40-way ribbon goes straight to the Pi's GPIO header, pin 1 to pin 1. Keep it under about 20 cm. In v0.2 the header is turned 180° (pin 1 at the other end) so the ribbon runs straight without a twist to a Pi hung parts-down under its NVMe raft, as in the 3D-printed deck case.
 - **J3, JST-XH 2-pin, 5V IN:** connect it to your 12→5V converter. The square pad is +.
 - **J4, 1×4 header, USB:** connect a USB-A to 4-pin Dupont lead from a hub port, in the order V, D−, D+, G.
   - V (VBUS) isn't connected, so the hub never feeds the slot.

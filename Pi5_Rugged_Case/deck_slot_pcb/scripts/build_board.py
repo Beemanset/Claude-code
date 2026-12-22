@@ -55,16 +55,16 @@ for n, nm in SOCK.items():
 r = pcbnew.PCB_SHAPE(b); r.SetShape(pcbnew.SHAPE_T_RECT); r.SetLayer(pcbnew.B_Fab); r.SetWidth(MM(0.1))
 r.SetStart(V(22.2, CARD_Z + 4.65)); r.SetEnd(V(-22.2, CARD_Z - 4.65)); b.Add(r)
 
-# ---------- J2: 2x20 shrouded IDC header for a 40-way ribbon to the Pi's GPIO (pin n = Pi pin n) ----------
+# ---------- J2: 2x20 shrouded IDC header for a 40-way ribbon to the Pi's GPIO (pin n = Pi pin n); turned 180° so pin 1 matches the Pi hung parts-down in the deck case ----------
 PI = {1:"PI_3V3",2:"5V_PI",3:"SDA",4:"5V_PI",5:"SCL",6:"GND",7:"GPIO4",8:"TXD",9:"GND",10:"RXD",11:"GPIO17",12:"GPIO18",
       13:"GPIO27",14:"GND",15:"DETECT",17:"PI_3V3",19:"MOSI",20:"GND",21:"MISO",23:"SCLK",24:"CE0",25:"GND",26:"CE1",
       27:"ID_SD",28:"ID_SC",30:"GND",32:"GPIO12",33:"GPIO13",34:"GND",35:"GPIO19",38:"GPIO20",39:"GND",40:"GPIO21"}
-h = place("Connector_IDC", "IDC-Header_2x20_P2.54mm_Vertical", "J2", "2x20 IDC (to Pi GPIO)", 0, 0, 90, {str(k): v for k, v in PI.items()})
+h = place("Connector_IDC", "IDC-Header_2x20_P2.54mm_Vertical", "J2", "2x20 IDC (to Pi GPIO)", 0, 0, 270, {str(k): v for k, v in PI.items()})
 centre(h, 0, 15)
 
 # ---------- power in, fuse, indicator; USB lead from a hub port ----------
 place("Connector_JST", "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", "J3", "5V IN", 0, 0, 0, {"1":"+5V_IN","2":"GND"})
-centre(b.FindFootprintByReference("J3"), -20, 24.5)
+centre(b.FindFootprintByReference("J3"), -16, 24.5)   # clear of J2's pin-1 mark
 place("Connector_PinHeader_2.54mm", "PinHeader_1x04_P2.54mm_Vertical", "J4", "USB 1x4", 0, 0, 90, {"1":"USB_VBUS","2":"USB_DN","3":"USB_DP","4":"GND"})
 centre(b.FindFootprintByReference("J4"), 20, 24.5)
 place("Fuse", "Fuse_1206_3216Metric_Pad1.42x1.75mm_HandSolder", "F1", "PTC 1.5A", -20, 6.5, 0, {"1":"+5V_IN","2":"+5V_SLOT"})
@@ -99,9 +99,9 @@ def text(s, x, z, size=1.0, layer=pcbnew.F_SilkS):
     t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetLayer(layer); t.SetPosition(V(x, z))
     t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size))); t.SetTextThickness(MM(size * 0.15)); b.Add(t)
     if layer == pcbnew.B_SilkS: t.SetMirrored(True)
-text("CYBERDECK SLOT v0.1", 0, -7.5, 1.0)
-text("TO PI GPIO (pin 1 = 3V3)", 0, 21.2, 0.9)
-text("+5V", -28.2, 24.5, 0.8); text("V  D-  D+  G", 20, 27, 0.8)
+text("CYBERDECK SLOT v0.2", 0, -7.5, 1.0)
+text("TO PI GPIO (pin 1 = 3V3)", 0, 22.9, 0.9)
+text("+5V", -24.2, 24.5, 0.8); text("V  D-  D+  G", 20, 27, 0.8)
 text("SOCKET THIS SIDE", 0, 22.5, 1.0, pcbnew.B_SilkS)
 for f in b.GetFootprints():
     f.Value().SetVisible(False)
