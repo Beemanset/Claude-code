@@ -1,4 +1,4 @@
-# Deck slot board (v0.3)
+# Deck slot board (v0.4)
 
 This board is the deck side of the cartridge slot. It screws onto the back of the printed slot in place of the old back cap:
 - **Front face:** the 30-way card-edge socket.
@@ -14,6 +14,7 @@ This board is the deck side of the cartridge slot. It screws onto the back of th
 
 ## Connectors (back face)
 - **J2, 2×20 IDC header:** a 40-way ribbon goes straight to the Pi's GPIO header, pin 1 to pin 1. Keep it under about 20 cm. In v0.2 the header is turned 180° (pin 1 at the other end) so the ribbon runs straight without a twist to a Pi hung parts-down under its NVMe raft, as in the 3D-printed deck case.
+- **v0.4 change:** J2 (the Pi ribbon header) sits 2 mm lower so the ribbon plug fits under the M.2 HAT when the HAT-to-Pi spacers are 8 mm; J5 moved down beside the card socket to make room. Nothing else changed.
 - **J5, 1×3 pin header (G, SDA, SCL), new in v0.3:** I2C to the Waveshare UPS Module 3S's multi-function expansion header, so the Pi can read battery voltage, current and charge (INA219). Use three female–female jumper leads matched by label. Leave the UPS's I2C level jumper on **3.3V** (its default). It shares the Pi's I2C1 bus with the cartridge, so add-on boards must avoid the INA219's address (check with `i2cdetect -y 1`).
 - **J3, JST-XH 2-pin, 5V IN:** connect it to your 12→5V converter. The square pad is +.
 - **J4, 1×4 header, USB:** connect a USB-A to 4-pin Dupont lead from a hub port, in the order V, D−, D+, G.

@@ -60,7 +60,7 @@ PI = {1:"PI_3V3",2:"5V_PI",3:"SDA",4:"5V_PI",5:"SCL",6:"GND",7:"GPIO4",8:"TXD",9
       13:"GPIO27",14:"GND",15:"DETECT",17:"PI_3V3",19:"MOSI",20:"GND",21:"MISO",23:"SCLK",24:"CE0",25:"GND",26:"CE1",
       27:"ID_SD",28:"ID_SC",30:"GND",32:"GPIO12",33:"GPIO13",34:"GND",35:"GPIO19",38:"GPIO20",39:"GND",40:"GPIO21"}
 h = place("Connector_IDC", "IDC-Header_2x20_P2.54mm_Vertical", "J2", "2x20 IDC (to Pi GPIO)", 0, 0, 270, {str(k): v for k, v in PI.items()})
-centre(h, 0, 15)
+centre(h, 0, 13)   # v0.4: 2 mm lower so the ribbon plug fits under the HAT with 8 mm spacers
 
 # ---------- power in, fuse, indicator; USB lead from a hub port ----------
 place("Connector_JST", "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", "J3", "5V IN", 0, 0, 0, {"1":"+5V_IN","2":"GND"})
@@ -73,7 +73,7 @@ place("Capacitor_SMD", "C_0805_2012Metric_Pad1.18x1.45mm_HandSolder", "C2", "100
 place("Jumper", "SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", "JP1", "5V from Pi", -20, 3.2, 0, {"1":"5V_PI","2":"+5V_IN"})
 place("Resistor_SMD", "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder", "R1", "10k", 0, 6.5, 0, {"1":"PI_3V3","2":"DETECT"})
 place("Connector_PinHeader_2.54mm", "PinHeader_1x03_P2.54mm_Vertical", "J5", "UPS I2C", 0, 0, 90, {"1":"GND","2":"SDA","3":"SCL"})
-centre(b.FindFootprintByReference("J5"), 25, 6.5)   # I2C to the UPS Module 3S expansion header (its I2C level jumper on 3.3V)
+centre(b.FindFootprintByReference("J5"), 25, 4.5)   # I2C to the UPS Module 3S expansion header (its I2C level jumper on 3.3V)
 place("LED_SMD", "LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder", "D1", "LED", 9.5, 6.5, 0, {"1":"GND","2":"LED_A"})
 place("Resistor_SMD", "R_0805_2012Metric_Pad1.20x1.40mm_HandSolder", "R2", "1k", 14, 6.5, 0, {"1":"LED_A","2":"+5V_SLOT"})
 
@@ -101,9 +101,9 @@ def text(s, x, z, size=1.0, layer=pcbnew.F_SilkS):
     t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetLayer(layer); t.SetPosition(V(x, z))
     t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size))); t.SetTextThickness(MM(size * 0.15)); b.Add(t)
     if layer == pcbnew.B_SilkS: t.SetMirrored(True)
-text("CYBERDECK SLOT v0.3", 0, -7.5, 1.0)
-text("TO PI GPIO (pin 1 = 3V3)", 0, 22.9, 0.9)
-text("+5V", -24.2, 24.5, 0.8); text("G SDA SCL", 25, 3.5, 0.8); text("V  D-  D+  G", 20, 27, 0.8)
+text("CYBERDECK SLOT v0.4", 0, -7.5, 1.0)
+text("TO PI GPIO (pin 1 = 3V3)", 0, 19.6, 0.9)
+text("+5V", -24.2, 24.5, 0.8); text("G SDA SCL", 25, 2.35, 0.8); text("V  D-  D+  G", 20, 27, 0.8)
 text("SOCKET THIS SIDE", 0, 22.5, 1.0, pcbnew.B_SilkS)
 for f in b.GetFootprints():
     f.Value().SetVisible(False)
