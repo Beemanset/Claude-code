@@ -9,3 +9,4 @@ Qty,Designators,Value,Footprint,Part
 1,R1,10k,R_0805 (hand-solder pads),10k 0805
 1,R2,1k,R_0805 (hand-solder pads),1k 0805
 1,D1,LED,LED_0805 (hand-solder pads),"0805 LED, any colour"
+1,J5,UPS I2C,PinHeader_1x03_P2.54mm_Vertical,"1x3 male header, 2.54 mm (GND, SDA, SCL)"
