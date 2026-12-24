@@ -1,0 +1,10 @@
+Qty,Designators,Value,Footprint,Part
+1,U1,ESP32-S3 Super Mini,2x9 THT 2.54 mm rows 15.24 mm apart,"ESP32-S3 Super Mini dev board, soldered flat with pins through both boards"
+1,J2,2x8 socket,PinSocket_2x08_P2.54mm_Vertical,"2x8 female header 2.54 mm, 8.5 mm tall"
+1,U3,24C32,DIP-8,"24C32 I2C EEPROM, DIP-8 (e.g. AT24C32 / CAT24C32)"
+2,R9 R10,470,R axial 0204 standing,"470 ohm 1/8 W"
+2,R6 R7,3.9k,R axial 0204 standing,"3.9 kohm 1/8 W"
+1,R8,10k,R axial 0204 standing,"10 kohm 1/8 W"
+1,R11,0R link,R axial 0204 5.08 mm,"Wire link (or 0 ohm)"
+1,C1,100nF,C disc 2.5 mm,"100 nF ceramic"
+1,J5,USB lead pads,1x4 2.54 mm,"Optional: USB-C male plug breakout, 4 short wires (5V, D-, D+, GND)"
